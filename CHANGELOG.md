@@ -1,3 +1,9 @@
+## 2.4.0
+- Added a summary bar to the transaction list page showing income/expense totals for the visible period
+- Refactored transaction list widgets into a dedicated `widgets/` folder under the list page
+- Added a new launcher icon across Android, web, and Windows (adaptive icon with monochrome support)
+- Simplified color usage by replacing `lighten`/`darken` color extensions with dedicated `AppColors` variants
+
 ## 2.3.0
 - Updated dependencies:
   - `get_it` 7.7.0 -> 9.3.0

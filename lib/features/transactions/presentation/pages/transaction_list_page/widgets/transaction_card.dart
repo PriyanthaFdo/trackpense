@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:trackpense/core/extensions/color_extensions.dart';
 import 'package:trackpense/core/extensions/datetime_extensions.dart';
 import 'package:trackpense/core/extensions/double_extensions.dart';
 import 'package:trackpense/core/theme/app_colors.dart';
@@ -27,7 +26,7 @@ class TransactionCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Card(
-        color: isExpense ? AppColors.expense.lighten(0.8) : AppColors.income.lighten(0.8),
+        color: isExpense ? AppColors.expenseLight : AppColors.incomeLight,
         margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
 
         child: Padding(
