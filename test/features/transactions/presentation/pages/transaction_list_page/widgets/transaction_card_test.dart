@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:trackpense/core/extensions/color_extensions.dart';
 import 'package:trackpense/core/theme/app_colors.dart';
 import 'package:trackpense/features/transactions/presentation/pages/transaction_list_page/widgets/transaction_card.dart';
 
@@ -65,10 +64,10 @@ void main() {
 
   testWidgets('tints expenses red and income green', (tester) async {
     await _pumpCard(tester);
-    expect(tester.widget<Card>(find.byType(Card)).color, isSameColorAs(AppColors.expense.lighten(0.8)));
+    expect(tester.widget<Card>(find.byType(Card)).color, isSameColorAs(AppColors.expenseLight));
 
     await _pumpCard(tester, isExpense: false);
-    expect(tester.widget<Card>(find.byType(Card)).color, isSameColorAs(AppColors.income.lighten(0.8)));
+    expect(tester.widget<Card>(find.byType(Card)).color, isSameColorAs(AppColors.incomeLight));
   });
 
   // Regression: the date column was a fixed 55x55 box and overflowed when the

@@ -1,20 +1,21 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:trackpense/core/extensions/color_extensions.dart';
 
 /// Application color palette.
 class AppColors {
   // Primary colors
   static const primary = Color(0xFF0C4776);
-  static const primaryLight = Color(0xFF3A6B8F);
-  static const primaryDark = Color(0xFF002A4D);
+  static final primaryLight = primary.lighten(0.8);
+  static final primaryDark = primary.darken(0.5);
 
   // Transaction colors
   static const expense = Color(0xFFE10000);
-  static const expenseLight = Color(0xFFFF6666);
-  static const expenseDark = Color(0xFF990000);
+  static final expenseLight = expense.lighten(0.8);
+  static final expenseDark = expense.darken(0.3);
 
   static const income = Color(0xFF00C853);
-  static const incomeLight = Color(0xFF5EF58A);
-  static const incomeDark = Color(0xFF009624);
+  static final incomeLight = income.lighten(0.8);
+  static final incomeDark = income.darken(0.3);
 
   // Neutral colors
   static const white = Color(0xFFFFFFFF);
