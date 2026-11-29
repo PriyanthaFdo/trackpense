@@ -2,7 +2,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:trackpense/core/config/app_config.dart';
-import 'package:trackpense/core/extensions/color_extensions.dart';
 import 'package:trackpense/core/extensions/datetime_extensions.dart';
 import 'package:trackpense/core/extensions/double_extensions.dart';
 import 'package:trackpense/core/extensions/string_extensions.dart';
@@ -116,8 +115,8 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
                                 const SizedBox(width: 12),
                                 Switch.adaptive(
                                   value: isExpense,
-                                  activeTrackColor: AppColors.expense.darken(0.2),
-                                  inactiveTrackColor: AppColors.income.darken(0.2),
+                                  activeTrackColor: AppColors.expense,
+                                  inactiveTrackColor: AppColors.income,
                                   inactiveThumbColor: Colors.white,
                                   thumbIcon: const WidgetStatePropertyAll(
                                     Icon(
@@ -199,7 +198,7 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
                 builder: (_, value, _) => Text(dateTimeNotifier.value.format(format: 'dd/MMM/yyyy')),
               ),
               TextButton(
-                style: TextButton.styleFrom(backgroundColor: AppColors.primary.lighten(0.8)),
+                style: TextButton.styleFrom(backgroundColor: AppColors.primaryLight),
                 child: const Icon(Icons.calendar_month),
                 onPressed: () async {
                   final selectedDate = await showDatePicker(
@@ -231,7 +230,7 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
                 builder: (_, value, _) => Text(dateTimeNotifier.value.format(format: 'hh:mm a')),
               ),
               TextButton(
-                style: TextButton.styleFrom(backgroundColor: AppColors.primary.lighten(0.8)),
+                style: TextButton.styleFrom(backgroundColor: AppColors.primaryLight),
                 child: const Icon(Icons.watch_later_outlined),
                 onPressed: () async {
                   final selectedTime = await showTimePicker(

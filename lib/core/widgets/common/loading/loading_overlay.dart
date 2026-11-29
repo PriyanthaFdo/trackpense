@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:loading_indicator/loading_indicator.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:trackpense/core/extensions/color_extensions.dart';
 import 'package:trackpense/core/theme/app_colors.dart';
 
 /// Utility class for managing a loading indicator using Overlay.
@@ -90,10 +89,9 @@ Widget loading([String? loadingMessage]) {
           child: LoadingIndicator(
             indicatorType: Indicator.ballScaleMultiple,
             colors: [
-              AppColors.primary.lighten(0.5),
+              AppColors.primaryLight,
               AppColors.primary,
-              AppColors.primary.darken(0.2),
-              AppColors.primary.darken(0.75),
+              AppColors.primaryDark,
             ],
           ),
         ),

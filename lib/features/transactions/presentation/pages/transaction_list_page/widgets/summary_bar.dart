@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:trackpense/core/extensions/color_extensions.dart';
 import 'package:trackpense/core/extensions/double_extensions.dart';
 import 'package:trackpense/core/theme/app_colors.dart';
 
@@ -97,13 +96,13 @@ class SummaryBar extends StatelessWidget {
       alignment = Alignment.center;
       ratio = 1;
     } else if (isExpenseHigher) {
-      backgroundColor = AppColors.expense.lighten(0.6);
-      foregroundColor = AppColors.income;
+      backgroundColor = AppColors.expenseLight;
+      foregroundColor = AppColors.incomeDark;
       alignment = Alignment.centerRight;
       ratio = safeIncome / safeExpense;
     } else {
-      backgroundColor = AppColors.income.lighten(0.6);
-      foregroundColor = AppColors.expense;
+      backgroundColor = AppColors.incomeLight;
+      foregroundColor = AppColors.expenseDark;
       alignment = Alignment.centerLeft;
       ratio = safeExpense / safeIncome;
     }

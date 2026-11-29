@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:trackpense/core/extensions/color_extensions.dart';
 import 'package:trackpense/core/theme/app_colors.dart';
 import 'package:trackpense/features/transactions/presentation/pages/transaction_list_page/widgets/summary_bar.dart';
 
@@ -83,11 +82,11 @@ void main() {
     await _pumpBar(tester, income: 40, expense: 100);
 
     // Expenses dominate, so the track is expense-tinted and income is the cap.
-    expect(_barSegment(AppColors.expense.lighten(0.8)), findsOneWidget);
-    expect(_barSegment(AppColors.income), findsOneWidget);
+    expect(_barSegment(AppColors.expenseLight), findsOneWidget);
+    expect(_barSegment(AppColors.incomeDark), findsOneWidget);
 
-    final barSize = tester.getSize(_barSegment(AppColors.expense.lighten(0.8)));
-    final foregroundSize = tester.getSize(_barSegment(AppColors.income));
+    final barSize = tester.getSize(_barSegment(AppColors.expenseLight));
+    final foregroundSize = tester.getSize(_barSegment(AppColors.incomeDark));
     expect(foregroundSize.height, barSize.height);
     expect(foregroundSize.width, closeTo(barSize.width * 0.4, 1));
   });
@@ -95,8 +94,8 @@ void main() {
   testWidgets('draws the cap on the opposite side when income dominates', (tester) async {
     await _pumpBar(tester, income: 100, expense: 40);
 
-    expect(_barSegment(AppColors.income.lighten(0.8)), findsOneWidget);
-    expect(_barSegment(AppColors.expense), findsOneWidget);
+    expect(_barSegment(AppColors.incomeLight), findsOneWidget);
+    expect(_barSegment(AppColors.expenseDark), findsOneWidget);
   });
 
   testWidgets('lays out without overflow at a large system text size', (tester) async {
