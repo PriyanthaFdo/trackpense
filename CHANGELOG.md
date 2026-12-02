@@ -1,3 +1,7 @@
+### 2.4.1
+- Fixed cursor jumping when pressing backspace in the amount field on the transaction form
+- Replaced custom `DecimalTextInputFormatter` and `CommaSeparatedInputFormatter` with the `number_text_input_formatter` package
+
 ## 2.4.0
 - Added a summary bar to the transaction list page showing income/expense totals for the visible period
 - Refactored transaction list widgets into a dedicated `widgets/` folder under the list page
