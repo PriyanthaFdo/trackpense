@@ -1,13 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:number_text_input_formatter/number_text_input_formatter.dart';
 import 'package:trackpense/core/config/app_config.dart';
 import 'package:trackpense/core/extensions/datetime_extensions.dart';
 import 'package:trackpense/core/extensions/double_extensions.dart';
 import 'package:trackpense/core/extensions/string_extensions.dart';
 import 'package:trackpense/core/theme/app_colors.dart';
-import 'package:trackpense/core/utils/formatters/currency_formatter.dart';
-import 'package:trackpense/core/utils/formatters/decimal_input_formatter.dart';
 import 'package:trackpense/core/utils/validators/amount_validator.dart';
 import 'package:trackpense/core/utils/validators/description_validator.dart';
 import 'package:trackpense/core/widgets/common/inputs/app_text_field.dart';
@@ -30,6 +29,7 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
   late final TextEditingController amountController;
   late final TextEditingController notesController;
   late final ValueNotifier<DateTime> dateTimeNotifier;
+  late final NumberTextInputFormatter amountFormatter;
   late bool isExpense = true;
 
   @override
@@ -40,6 +40,11 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
     amountController = TextEditingController();
     notesController = TextEditingController();
     dateTimeNotifier = ValueNotifier(DateTime.now());
+
+    amountFormatter = NumberTextInputFormatter(
+      decimalDigits: 2,
+      groupDigits: 3,
+    );
 
     if (widget.transaction != null) {
       descriptionController.text = widget.transaction!.description;
@@ -97,10 +102,7 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
                           controller: amountController,
                           labelText: 'Amount',
                           keyboardType: TextInputType.number,
-                          inputFormatters: [
-                            DecimalTextInputFormatter(decimalDigits: 2),
-                            CommaSeparatedInputFormatter(),
-                          ],
+                          inputFormatters: [amountFormatter],
                           validator: AmountValidator.validate,
                         ),
                         const SizedBox(height: 12),

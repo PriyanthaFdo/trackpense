@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -102,6 +103,49 @@ void main() {
       await tester.enterText(_amountField, '1234567.891');
 
       expect(tester.widget<TextFormField>(_amountField).controller!.text, '1,234,567.89');
+    });
+
+    // Regression: backspacing with the cursor right after a thousands
+    // separator used to leave the text unchanged, as if nothing happened.
+    testWidgets('backspace after a thousands separator edits the amount', (tester) async {
+      await _pumpForm(tester);
+
+      await tester.tap(_amountField);
+      await tester.enterText(_amountField, '12345');
+      expect(tester.widget<TextFormField>(_amountField).controller!.text, '12,345');
+
+      // '12,345' -> move the cursor to just after the comma, then backspace.
+      for (var i = 0; i < 3; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+      }
+      await tester.sendKeyEvent(LogicalKeyboardKey.backspace);
+      await tester.pump();
+
+      final text = tester.widget<TextFormField>(_amountField).controller!.text;
+      expect(text, isNot('12,345'));
+      expect(text.replaceAll(RegExp('[^0-9]'), ''), hasLength(4));
+    });
+
+    // Regression: backspacing in the middle of the amount used to move the
+    // cursor one character too far to the right of the deletion point.
+    testWidgets('backspace in the middle of the amount keeps the cursor in place', (tester) async {
+      await _pumpForm(tester);
+
+      await tester.tap(_amountField);
+      await tester.enterText(_amountField, '12345');
+      expect(tester.widget<TextFormField>(_amountField).controller!.text, '12,345');
+
+      // '12,345' -> cursor between '3' and '4', then backspace removes '3'.
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.backspace);
+      await tester.pump();
+
+      final field = tester.widget<TextFormField>(_amountField);
+      expect(field.controller!.text, '1,245');
+      // Cursor should sit between '2' and '4' (offset 3); the bug moved it
+      // one character further right (offset 4).
+      expect(field.controller!.selection.baseOffset, 3);
     });
 
     testWidgets('saves a valid expense and returns to the previous page', (tester) async {

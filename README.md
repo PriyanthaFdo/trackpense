@@ -80,4 +80,3 @@ Pushing to `master` builds a release APK and publishes a GitHub Release (see `.g
 
 ### Known Issues
 - In windows mode, extremely reducing horizontal size results in text overflowing widget
-- backspace on amount deletes characters wrongly
