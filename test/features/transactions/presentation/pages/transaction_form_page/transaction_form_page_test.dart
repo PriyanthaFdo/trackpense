@@ -127,7 +127,7 @@ void main() {
     });
 
     // Regression: backspacing in the middle of the amount used to move the
-    // cursor to the end of the field instead of next to the deleted digit.
+    // cursor one character too far to the right of the deletion point.
     testWidgets('backspace in the middle of the amount keeps the cursor in place', (tester) async {
       await _pumpForm(tester);
 
@@ -135,15 +135,17 @@ void main() {
       await tester.enterText(_amountField, '12345');
       expect(tester.widget<TextFormField>(_amountField).controller!.text, '12,345');
 
-      // '12,345' -> cursor between '4' and '5', then backspace removes '4'.
+      // '12,345' -> cursor between '3' and '4', then backspace removes '3'.
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
       await tester.sendKeyEvent(LogicalKeyboardKey.backspace);
       await tester.pump();
 
       final field = tester.widget<TextFormField>(_amountField);
-      expect(field.controller!.text, '1,235');
-      // Cursor should sit between '3' and '5' (offset 4), not jump to the end.
-      expect(field.controller!.selection.baseOffset, 4);
+      expect(field.controller!.text, '1,245');
+      // Cursor should sit between '2' and '4' (offset 3); the bug moved it
+      // one character further right (offset 4).
+      expect(field.controller!.selection.baseOffset, 3);
     });
 
     testWidgets('saves a valid expense and returns to the previous page', (tester) async {
