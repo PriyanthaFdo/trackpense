@@ -1,4 +1,4 @@
-package com.kjp.trackpense
+package com.emberhurricane.ftl
 
 import io.flutter.embedding.android.FlutterActivity
 
