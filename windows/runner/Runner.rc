@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.kjp" "\0"
-            VALUE "FileDescription", "trackpense" "\0"
+            VALUE "CompanyName", "EmberHurricane" "\0"
+            VALUE "FileDescription", "EmberHurricane Finance Transaction Logger" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "trackpense" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 com.kjp. All rights reserved." "\0"
-            VALUE "OriginalFilename", "trackpense.exe" "\0"
-            VALUE "ProductName", "trackpense" "\0"
+            VALUE "InternalName", "EmberFTL" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 EmberHurricane. All rights reserved." "\0"
+            VALUE "OriginalFilename", "EmberFTL.exe" "\0"
+            VALUE "ProductName", "EmberHurricane Finance Transaction Logger" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END
