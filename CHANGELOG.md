@@ -1,3 +1,9 @@
+## 2.5.0
+- Rebranded the app as **Ember FTL** (full name: EmberHurricane Finance Transaction Logger)
+  - Android application ID changed to `com.emberhurricane.ftl` for the Play Store release
+  - Launcher label, in-app title, web manifest/title, and Windows binary (`EmberFTL.exe`) and file properties updated
+  - Internal Dart package name remains `trackpense`; existing databases are unaffected
+
 ### 2.4.1
 - Fixed cursor jumping when pressing backspace in the amount field on the transaction form
 - Replaced custom `DecimalTextInputFormatter` and `CommaSeparatedInputFormatter` with the `number_text_input_formatter` package

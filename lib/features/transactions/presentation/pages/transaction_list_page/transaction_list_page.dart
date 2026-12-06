@@ -26,7 +26,7 @@ class _TransactionListPageState extends State<TransactionListPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('TrackPense'),
+        title: const Text('Ember FTL'),
         actions: [
           IconButton(
             icon: const Icon(Icons.add),

@@ -1,4 +1,4 @@
-# TrackPense
+# Ember FTL
 
 An offline personal income and expense tracker built with Flutter. It targets Android, Web and Windows.
 
