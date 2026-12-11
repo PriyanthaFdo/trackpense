@@ -27,7 +27,7 @@ class TransactionCard extends StatelessWidget {
       onTap: onTap,
       child: Card(
         color: isExpense ? AppColors.expenseLight : AppColors.incomeLight,
-        margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
 
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
@@ -84,7 +84,7 @@ class TransactionCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           fontSize: 13,
-                          color: Colors.grey,
+                          color: AppColors.textSecondary,
                         ),
                       ),
                   ],

@@ -99,67 +99,65 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 620),
-              child: Container(
+              child: SizedBox(
                 width: double.infinity,
-                decoration: BoxDecoration(
+                child: Card(
+                  margin: EdgeInsets.zero,
                   color: AppColors.card,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: AppColors.divider),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.03),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                    side: const BorderSide(color: AppColors.divider),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Form(
+                      key: _formKey,
+                      autovalidateMode: AutovalidateMode.onUnfocus,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          // Description
+                          _sectionLabel('Description'),
+                          AppTextFormField(
+                            controller: descriptionController,
+                            showTextLengthCounter: true,
+                            autovalidateMode: AutovalidateMode.onUserInteraction,
+                            validator: DescriptionValidator.validate,
+                          ),
+                          _sectionGap,
+
+                          // Amount
+                          _sectionLabel('Amount'),
+                          AppTextFormField(
+                            controller: amountController,
+                            hintText: '0.00',
+                            keyboardType: TextInputType.number,
+                            inputFormatters: [amountFormatter],
+                            validator: AmountValidator.validate,
+                          ),
+                          _sectionGap,
+
+                          // Type
+                          _sectionLabel('Type'),
+                          _buildTypeSelector(),
+                          _sectionGap,
+
+                          // Date & Time
+                          _buildDateTimeRow(),
+                          _sectionGap,
+
+                          // Notes
+                          _sectionLabel('Notes'),
+                          AppTextFormField(
+                            controller: notesController,
+                            minLines: 4,
+                            maxLines: 8,
+                            hintText: 'Enter your text here...',
+                          ),
+                        ],
+                      ),
                     ),
-                  ],
-                ),
-                padding: const EdgeInsets.all(20),
-                child: Form(
-                  key: _formKey,
-                  autovalidateMode: AutovalidateMode.onUnfocus,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      // Description
-                      _sectionLabel('Description'),
-                      AppTextFormField(
-                        controller: descriptionController,
-                        showTextLengthCounter: true,
-                        autovalidateMode: AutovalidateMode.onUserInteraction,
-                        validator: DescriptionValidator.validate,
-                      ),
-                      _sectionGap,
-
-                      // Amount
-                      _sectionLabel('Amount'),
-                      AppTextFormField(
-                        controller: amountController,
-                        hintText: '0.00',
-                        keyboardType: TextInputType.number,
-                        inputFormatters: [amountFormatter],
-                        validator: AmountValidator.validate,
-                      ),
-                      _sectionGap,
-
-                      // Type
-                      _sectionLabel('Type'),
-                      _buildTypeSelector(),
-                      _sectionGap,
-
-                      // Date & Time
-                      _buildDateTimeRow(),
-                      _sectionGap,
-
-                      // Notes
-                      _sectionLabel('Notes'),
-                      AppTextFormField(
-                        controller: notesController,
-                        minLines: 4,
-                        maxLines: 8,
-                        hintText: 'Enter your text here...',
-                      ),
-                    ],
                   ),
                 ),
               ),
@@ -240,8 +238,7 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
     return ValueListenableBuilder<DateTime>(
       valueListenable: dateTimeNotifier,
       builder: (context, value, _) {
-        final editable =
-            DateTime.now().difference(value).inDays <= AppConfig.transactionEditWindowDays;
+        final editable = DateTime.now().difference(value).inDays <= AppConfig.transactionEditWindowDays;
 
         return Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -300,7 +297,7 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                Icon(icon, size: 16, color: AppColors.textHint),
+                if (onTap != null) Icon(icon, size: 16, color: AppColors.textHint),
               ],
             ),
           ),
