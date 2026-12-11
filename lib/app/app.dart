@@ -59,6 +59,9 @@ class _AppState extends State<App> {
       ],
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          cardTheme: const CardThemeData(elevation: 5),
+        ),
         routerConfig: router,
       ),
     );
