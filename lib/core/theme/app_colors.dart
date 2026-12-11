@@ -4,16 +4,16 @@ import 'package:trackpense/core/extensions/color_extensions.dart';
 /// Application color palette.
 class AppColors {
   // Primary colors
-  static const primary = Color(0xFF0C4776);
+  static const primary = Color(0xFF192F56);
   static final primaryLight = primary.lighten(0.8);
   static final primaryDark = primary.darken(0.5);
 
   // Transaction colors
-  static const expense = Color(0xFFE10000);
+  static const expense = Color(0xFFEC5542);
   static final expenseLight = expense.lighten(0.8);
   static final expenseDark = expense.darken(0.3);
 
-  static const income = Color(0xFF00C853);
+  static const income = Color(0xFF47A275);
   static final incomeLight = income.lighten(0.8);
   static final incomeDark = income.darken(0.3);
 
@@ -38,8 +38,8 @@ class AppColors {
   static const info = Color(0xFF2196F3);
 
   // Background colors
-  static const background = grey50;
-  static const surface = white;
+  static final background = primary.lighten(0.9);
+  // static const surface = white;
   static const card = white;
 
   // Text colors
