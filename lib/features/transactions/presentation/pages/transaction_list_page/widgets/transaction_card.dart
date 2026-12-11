@@ -23,12 +23,12 @@ class TransactionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Card(
-        color: isExpense ? AppColors.expenseLight : AppColors.incomeLight,
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-
+    return Card(
+      color: isExpense ? AppColors.expenseLight : AppColors.incomeLight,
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
           child: Row(
