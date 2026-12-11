@@ -23,6 +23,9 @@ class TransactionFormPage extends StatefulWidget {
 }
 
 class _TransactionFormPageState extends State<TransactionFormPage> {
+  static const _sectionGap = SizedBox(height: 22);
+  static const _labelGap = SizedBox(height: 8);
+
   final _formKey = GlobalKey<FormState>();
   late final TransactionBloc _transactionBloc;
   late final TextEditingController descriptionController;
@@ -69,105 +72,163 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
     final isCreate = widget.transaction == null;
 
     return Scaffold(
-      appBar: AppBar(title: Text('${isCreate ? 'Create' : 'Edit'} Transaction')),
-      body: Padding(
-        padding: const EdgeInsets.all(10),
-        child: Column(
-          children: [
-            Expanded(
-              child: Form(
-                key: _formKey,
-                autovalidateMode: AutovalidateMode.onUnfocus,
-                child: SingleChildScrollView(
-                  child: BlocListener<TransactionBloc, TransactionState>(
-                    listener: (context, state) {
-                      if (state is TransactionReadyState) {
-                        context.pop();
-                      }
-                    },
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        // Description
-                        AppTextFormField(
-                          controller: descriptionController,
-                          showTextLengthCounter: true,
-                          labelText: 'Description',
-                          autovalidateMode: AutovalidateMode.onUserInteraction,
-                          validator: DescriptionValidator.validate,
-                        ),
-
-                        // Amount
-                        AppTextFormField(
-                          controller: amountController,
-                          labelText: 'Amount',
-                          keyboardType: TextInputType.number,
-                          inputFormatters: [amountFormatter],
-                          validator: AmountValidator.validate,
-                        ),
-                        const SizedBox(height: 12),
-
-                        // Expense/ Income Switch
-                        StatefulBuilder(
-                          builder: (context, setState) {
-                            return Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                const Text('Income'),
-                                const SizedBox(width: 12),
-                                Switch.adaptive(
-                                  value: isExpense,
-                                  activeTrackColor: AppColors.expense,
-                                  inactiveTrackColor: AppColors.income,
-                                  inactiveThumbColor: Colors.white,
-                                  thumbIcon: const WidgetStatePropertyAll(
-                                    Icon(
-                                      Icons.circle,
-                                      size: 24,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                  onChanged: (val) => setState(() => isExpense = val),
-                                ),
-                                const SizedBox(width: 12),
-                                const Text('Expense'),
-                              ],
-                            );
-                          },
-                        ),
-                        const SizedBox(height: 12),
-
-                        _dateTimeSelectors(dateTimeNotifier),
-                        const SizedBox(height: 12),
-
-                        // Notes
-                        AppTextFormField(
-                          controller: notesController,
-                          keyboardType: TextInputType.multiline,
-                          minLines: 3,
-                          maxLines: 6,
-                          hintText: 'Enter your text here...',
-                          outlineBorder: true,
-                        ),
-                      ],
+      backgroundColor: AppColors.background,
+      appBar: AppBar(
+        backgroundColor: AppColors.card,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        iconTheme: const IconThemeData(color: AppColors.grey700),
+        title: Text(
+          '${isCreate ? 'Create' : 'Edit'} Transaction',
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500, color: AppColors.textPrimary),
+        ),
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(1),
+          child: Divider(height: 1, thickness: 1, color: AppColors.divider),
+        ),
+      ),
+      bottomNavigationBar: _buildActionBar(),
+      body: BlocListener<TransactionBloc, TransactionState>(
+        listener: (context, state) {
+          if (state is TransactionReadyState) {
+            context.pop();
+          }
+        },
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 620),
+              child: Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: AppColors.card,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: AppColors.divider),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.03),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
                     ),
+                  ],
+                ),
+                padding: const EdgeInsets.all(20),
+                child: Form(
+                  key: _formKey,
+                  autovalidateMode: AutovalidateMode.onUnfocus,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Description
+                      _sectionLabel('Description'),
+                      AppTextFormField(
+                        controller: descriptionController,
+                        showTextLengthCounter: true,
+                        autovalidateMode: AutovalidateMode.onUserInteraction,
+                        validator: DescriptionValidator.validate,
+                      ),
+                      _sectionGap,
+
+                      // Amount
+                      _sectionLabel('Amount'),
+                      AppTextFormField(
+                        controller: amountController,
+                        hintText: '0.00',
+                        keyboardType: TextInputType.number,
+                        inputFormatters: [amountFormatter],
+                        validator: AmountValidator.validate,
+                      ),
+                      _sectionGap,
+
+                      // Type
+                      _sectionLabel('Type'),
+                      _buildTypeSelector(),
+                      _sectionGap,
+
+                      // Date & Time
+                      _buildDateTimeRow(),
+                      _sectionGap,
+
+                      // Notes
+                      _sectionLabel('Notes'),
+                      AppTextFormField(
+                        controller: notesController,
+                        minLines: 4,
+                        maxLines: 8,
+                        hintText: 'Enter your text here...',
+                      ),
+                    ],
                   ),
                 ),
               ),
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                ElevatedButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: const Text('Cancel'),
-                ),
-                const SizedBox(width: 12),
-                ElevatedButton(
-                  onPressed: _submitForm,
-                  child: const Text('Save'),
-                ),
-              ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _sectionLabel(String text) {
+    return Text(
+      text,
+      style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.grey700),
+    );
+  }
+
+  Widget _buildTypeSelector() {
+    return Row(
+      children: [
+        Expanded(child: _buildTypeCard(expense: false)),
+        const SizedBox(width: 12),
+        Expanded(child: _buildTypeCard(expense: true)),
+      ],
+    );
+  }
+
+  Widget _buildTypeCard({required bool expense}) {
+    final selected = isExpense == expense;
+    final accent = expense ? AppColors.expense : AppColors.incomeDark;
+
+    return GestureDetector(
+      onTap: () => setState(() => isExpense = expense),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
+        height: 54,
+        decoration: BoxDecoration(
+          color: selected ? (expense ? AppColors.expenseLight : AppColors.incomeLight) : AppColors.card,
+          borderRadius: BorderRadius.circular(15),
+          border: Border.all(
+            color: selected ? (expense ? AppColors.expense : AppColors.income) : AppColors.border,
+            width: selected ? 1.5 : 1,
+          ),
+          boxShadow: selected
+              ? [
+                  BoxShadow(
+                    color: accent.withValues(alpha: 0.12),
+                    blurRadius: 8,
+                    spreadRadius: 1,
+                  ),
+                ]
+              : null,
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              expense ? Icons.trending_down : Icons.trending_up,
+              size: 20,
+              color: selected ? accent : AppColors.textSecondary,
+            ),
+            const SizedBox(width: 8),
+            Text(
+              expense ? 'Expense' : 'Income',
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
+                color: selected ? accent : AppColors.textSecondary,
+              ),
             ),
           ],
         ),
@@ -175,88 +236,173 @@ class _TransactionFormPageState extends State<TransactionFormPage> {
     );
   }
 
-  Widget _dateTimeSelectors(ValueNotifier<DateTime> dateTimeNotifier) {
-    final now = DateTime.now();
-    final displayedDateTime = dateTimeNotifier.value;
+  Widget _buildDateTimeRow() {
+    return ValueListenableBuilder<DateTime>(
+      valueListenable: dateTimeNotifier,
+      builder: (context, value, _) {
+        final editable =
+            DateTime.now().difference(value).inDays <= AppConfig.transactionEditWindowDays;
 
-    if (now.difference(displayedDateTime).inDays > AppConfig.transactionEditWindowDays) {
-      // If more than the edit window has passed after set date, cannot edit dateTime
-      return Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(displayedDateTime.format(format: 'dd/MMM/yyyy')),
-          Text(displayedDateTime.format(format: 'hh:mm a')),
-        ],
-      );
-    } else {
-      return Column(
-        children: [
-          // Date
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              ValueListenableBuilder(
-                valueListenable: dateTimeNotifier,
-                builder: (_, value, _) => Text(dateTimeNotifier.value.format(format: 'dd/MMM/yyyy')),
+        return Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: _buildDateTimeField(
+                label: 'Date',
+                value: value.format(format: 'MMM d, yyyy'),
+                icon: Icons.calendar_month_outlined,
+                onTap: editable ? _pickDate : null,
               ),
-              TextButton(
-                style: TextButton.styleFrom(backgroundColor: AppColors.primaryLight),
-                child: const Icon(Icons.calendar_month),
-                onPressed: () async {
-                  final selectedDate = await showDatePicker(
-                    context: context,
-                    initialDate: dateTimeNotifier.value,
-                    firstDate: DateTime.now().subtract(const Duration(days: AppConfig.transactionEditWindowDays)),
-                    lastDate: DateTime.now(),
-                  );
+            ),
+            const SizedBox(width: 16),
+            Expanded(
+              child: _buildDateTimeField(
+                label: 'Time',
+                value: value.format(format: 'hh:mm a'),
+                icon: Icons.access_time_outlined,
+                onTap: editable ? _pickTime : null,
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
 
-                  if (selectedDate != null) {
-                    dateTimeNotifier.value = dateTimeNotifier.value.copyWith(
-                      year: selectedDate.year,
-                      month: selectedDate.month,
-                      day: selectedDate.day,
-                    );
-                  }
-                },
-              ),
-            ],
+  Widget _buildDateTimeField({
+    required String label,
+    required String value,
+    required IconData icon,
+    VoidCallback? onTap,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _sectionLabel(label),
+        _labelGap,
+        GestureDetector(
+          onTap: onTap,
+          child: Container(
+            height: 46,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            decoration: BoxDecoration(
+              color: AppColors.card,
+              borderRadius: BorderRadius.circular(13),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    value,
+                    style: const TextStyle(fontSize: 14, color: AppColors.textPrimary),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                Icon(icon, size: 16, color: AppColors.textHint),
+              ],
+            ),
           ),
-          const SizedBox(height: 12),
+        ),
+      ],
+    );
+  }
 
-          // Time
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              ValueListenableBuilder(
-                valueListenable: dateTimeNotifier,
-                builder: (_, value, _) => Text(dateTimeNotifier.value.format(format: 'hh:mm a')),
-              ),
-              TextButton(
-                style: TextButton.styleFrom(backgroundColor: AppColors.primaryLight),
-                child: const Icon(Icons.watch_later_outlined),
-                onPressed: () async {
-                  final selectedTime = await showTimePicker(
-                    context: context,
-                    initialEntryMode: TimePickerEntryMode.input,
-                    initialTime: TimeOfDay.fromDateTime(dateTimeNotifier.value),
-                  );
+  Future<void> _pickDate() async {
+    final selectedDate = await showDatePicker(
+      context: context,
+      initialDate: dateTimeNotifier.value,
+      firstDate: DateTime.now().subtract(const Duration(days: AppConfig.transactionEditWindowDays)),
+      lastDate: DateTime.now(),
+    );
 
-                  if (selectedTime != null) {
-                    dateTimeNotifier.value = dateTimeNotifier.value.copyWith(
-                      hour: selectedTime.hour,
-                      minute: selectedTime.minute,
-                      second: 0,
-                      millisecond: 0,
-                      microsecond: 0,
-                    );
-                  }
-                },
-              ),
-            ],
-          ),
-        ],
+    if (selectedDate != null) {
+      dateTimeNotifier.value = dateTimeNotifier.value.copyWith(
+        year: selectedDate.year,
+        month: selectedDate.month,
+        day: selectedDate.day,
       );
     }
+  }
+
+  Future<void> _pickTime() async {
+    final selectedTime = await showTimePicker(
+      context: context,
+      initialEntryMode: TimePickerEntryMode.input,
+      initialTime: TimeOfDay.fromDateTime(dateTimeNotifier.value),
+    );
+
+    if (selectedTime != null) {
+      dateTimeNotifier.value = dateTimeNotifier.value.copyWith(
+        hour: selectedTime.hour,
+        minute: selectedTime.minute,
+        second: 0,
+        millisecond: 0,
+        microsecond: 0,
+      );
+    }
+  }
+
+  Widget _buildActionBar() {
+    return Container(
+      decoration: const BoxDecoration(
+        color: AppColors.card,
+        border: Border(top: BorderSide(color: AppColors.divider)),
+      ),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      child: SafeArea(
+        top: false,
+        child: Row(
+          children: [
+            Expanded(child: _buildCancelButton()),
+            const SizedBox(width: 12),
+            Expanded(child: _buildSaveButton()),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCancelButton() {
+    return OutlinedButton(
+      onPressed: () => Navigator.pop(context),
+      style: OutlinedButton.styleFrom(
+        foregroundColor: AppColors.textPrimary,
+        side: const BorderSide(color: AppColors.border),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+        minimumSize: const Size(0, 46),
+      ),
+      child: const Text('Cancel'),
+    );
+  }
+
+  Widget _buildSaveButton() {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.primary.withValues(alpha: 0.25),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: ElevatedButton(
+        onPressed: _submitForm,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primary,
+          foregroundColor: AppColors.card,
+          elevation: 0,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+          minimumSize: const Size(0, 46),
+        ),
+        child: const Text('Save'),
+      ),
+    );
   }
 
   void _submitForm() {
