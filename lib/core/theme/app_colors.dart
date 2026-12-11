@@ -39,7 +39,6 @@ class AppColors {
 
   // Background colors
   static final background = primary.lighten(0.9);
-  // static const surface = white;
   static const card = white;
 
   // Text colors
