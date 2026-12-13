@@ -164,12 +164,12 @@ void main() {
       expect(find.text('Home page'), findsOneWidget);
     });
 
-    testWidgets('saves an income when the switch is turned off', (tester) async {
+    testWidgets('saves an income when the Income type is selected', (tester) async {
       final repository = await _pumpForm(tester);
 
       await tester.enterText(_descriptionField, 'Salary');
       await tester.enterText(_amountField, '5000');
-      await tester.tap(find.byType(Switch));
+      await tester.tap(find.text('Income'));
       await tester.pump();
       await _save(tester);
 
@@ -230,16 +230,16 @@ void main() {
     testWidgets('allows changing the date and time of a recent transaction', (tester) async {
       await _pumpForm(tester, transaction: buildTransaction(dateTime: recent));
 
-      expect(find.byIcon(Icons.calendar_month), findsOneWidget);
-      expect(find.byIcon(Icons.watch_later_outlined), findsOneWidget);
+      expect(find.byIcon(Icons.calendar_month_outlined), findsOneWidget);
+      expect(find.byIcon(Icons.access_time_outlined), findsOneWidget);
     });
 
     testWidgets('shows the date and time read-only for transactions older than the edit window', (tester) async {
       final old = DateTime.now().subtract(const Duration(days: 10));
       await _pumpForm(tester, transaction: buildTransaction(dateTime: old));
 
-      expect(find.byIcon(Icons.calendar_month), findsNothing);
-      expect(find.byIcon(Icons.watch_later_outlined), findsNothing);
+      expect(find.byIcon(Icons.calendar_month_outlined), findsNothing);
+      expect(find.byIcon(Icons.access_time_outlined), findsNothing);
       expect(find.textContaining(old.year.toString()), findsOneWidget);
     });
   });

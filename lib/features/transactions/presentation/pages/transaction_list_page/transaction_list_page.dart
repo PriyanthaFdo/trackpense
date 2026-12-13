@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:trackpense/core/navigation/route_names.dart';
 import 'package:trackpense/core/presentation/blocs/ui_bloc.dart';
+import 'package:trackpense/core/theme/app_colors.dart';
 import 'package:trackpense/core/widgets/common/feedback/empty_state_widget.dart';
 import 'package:trackpense/features/transactions/presentation/blocs/transaction_bloc.dart';
 import 'package:trackpense/features/transactions/presentation/pages/transaction_list_page/widgets/summary_bar.dart';
@@ -25,11 +26,23 @@ class _TransactionListPageState extends State<TransactionListPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        title: const Text('Ember FTL'),
+        backgroundColor: AppColors.card,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        iconTheme: const IconThemeData(color: AppColors.grey700),
+        title: const Text(
+          'Ember FTL',
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500, color: AppColors.textPrimary),
+        ),
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(1),
+          child: Divider(height: 1, thickness: 1, color: AppColors.divider),
+        ),
         actions: [
           IconButton(
-            icon: const Icon(Icons.add),
+            icon: const Icon(Icons.add, color: AppColors.grey700),
             onPressed: () => context.pushNamed(RouteNames.transactionForm),
           ),
         ],
