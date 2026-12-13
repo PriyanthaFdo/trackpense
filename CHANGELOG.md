@@ -1,3 +1,10 @@
+## 2.6.0
+- Added a privacy policy page at `docs/index.html`
+- Added a dedicated Google Play Store icon asset
+- Redesigned the transaction form with a card-based layout, improved inputs, and income/expense selection cards
+- Updated the app color palette, card styling, transaction list appearance, and summary bar to match the new theme
+- Added a tap ripple to transaction cards
+
 ## 2.5.0
 - Rebranded the app as **Ember FTL** (full name: EmberHurricane Finance Transaction Logger)
   - Android application ID changed to `com.emberhurricane.ftl` for the Play Store release
