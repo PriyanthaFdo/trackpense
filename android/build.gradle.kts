@@ -1,3 +1,14 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // Pin KGP for AGP built-in Kotlin; AGP 9.5 defaults to 2.2.10.
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
+    }
+}
+
 allprojects {
     repositories {
         google()
