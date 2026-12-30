@@ -2,7 +2,19 @@
 
 #include <optional>
 
+#include <flutter_windows.h>
+
 #include "flutter/generated_plugin_registrant.h"
+
+namespace {
+
+// Minimum client-area size in logical pixels. Mirrors the effective minimum
+// content width the browser enforces for the web build so the layout never
+// gets too narrow to render without overflow.
+constexpr int kMinClientWidth = 480;
+constexpr int kMinClientHeight = 600;
+
+}  // namespace
 
 FlutterWindow::FlutterWindow(const flutter::DartProject& project)
     : project_(project) {}
@@ -65,6 +77,26 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
     case WM_FONTCHANGE:
       flutter_controller_->engine()->ReloadSystemFonts();
       break;
+
+    case WM_GETMINMAXINFO: {
+      // ptMinTrackSize is in physical pixels and covers the whole window, so
+      // convert the logical minimum client size and add the non-client frame.
+      auto* minmax_info = reinterpret_cast<MINMAXINFO*>(lparam);
+      const UINT dpi = GetDpiForWindow(hwnd);
+      const double scale_factor = dpi / 96.0;
+
+      RECT min_rect = {0,
+                       0,
+                       static_cast<LONG>(kMinClientWidth * scale_factor),
+                       static_cast<LONG>(kMinClientHeight * scale_factor)};
+      AdjustWindowRectExForDpi(
+          &min_rect, static_cast<DWORD>(GetWindowLong(hwnd, GWL_STYLE)), FALSE,
+          static_cast<DWORD>(GetWindowLong(hwnd, GWL_EXSTYLE)), dpi);
+
+      minmax_info->ptMinTrackSize.x = min_rect.right - min_rect.left;
+      minmax_info->ptMinTrackSize.y = min_rect.bottom - min_rect.top;
+      return 0;
+    }
   }
 
   return Win32Window::MessageHandler(hwnd, message, wparam, lparam);
