@@ -97,7 +97,7 @@ class Payment extends Table with TableInfo<Payment, PaymentData> {
   }
 
   @override
-  List<String> get customConstraints => const ['PRIMARY KEY(uuid)'];
+  List<String> get customConstraints => const ['PRIMARY KEY (uuid)'];
   @override
   bool get dontWriteConstraints => true;
 }
