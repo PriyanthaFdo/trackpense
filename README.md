@@ -77,6 +77,3 @@ Pushing to `master` builds a release APK and publishes a GitHub Release (see `.g
 5. Merge with **Create a merge commit** (not squash), so `dev` and `master` keep a shared history. GitHub then deletes the merge branch.
 
 <hr />
-
-### Known Issues
-- In windows mode, extremely reducing horizontal size results in text overflowing widget
